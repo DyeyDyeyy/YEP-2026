@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tequila Sunrise &amp; Sunset | JHS Batch 2016–2017</title>
+<style>
+  :root {
+    --paper: #fbf4ea;
+    --ink: #3b2a24;
+    --muted: #7a5f55;
+    --apricot: #f2a467;
+    --terracotta: #c9644a;
+    --coral: #e58a7b;
+    --peach: #f9d9c0;
+    --rule: #e6cdb8;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #2a1f1c;
+      --ink: #f7e9dc;
+      --muted: #d1b8a6;
+      --apricot: #e9935a;
+      --terracotta: #e07a62;
+      --coral: #e9988a;
+      --peach: #4a3129;
+      --rule: #5a4037;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #2a1f1c;
+    --ink: #f7e9dc;
+    --muted: #d1b8a6;
+    --apricot: #e9935a;
+    --terracotta: #e07a62;
+    --coral: #e9988a;
+    --peach: #4a3129;
+    --rule: #5a4037;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.55;
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  }
+  .sheet {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 72px;
+  }
+  .label {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+  }
+  .arc {
+    display: block;
+    width: 160px;
+    height: 80px;
+    margin: 28px auto 8px;
+  }
+  h1 {
+    font-weight: normal;
+    font-size: clamp(40px, 9vw, 64px);
+    line-height: 1.05;
+    text-align: center;
+    margin: 0;
+  }
+  .sub {
+    text-align: center;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--terracotta);
+    margin: 10px 0 28px;
+  }
+  .intro {
+    text-align: center;
+    max-width: 520px;
+    margin: 0 auto 40px;
+    font-size: 18px;
+  }
+  .ticket {
+    border: 1.5px dashed var(--terracotta);
+    border-radius: 14px;
+    padding: 22px 20px;
+    background: var(--peach);
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .ticket .k {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .ticket .v { font-size: 19px; }
+  .venue { text-align: center; margin-bottom: 40px; }
+  .venue h2, .section h2 {
+    font-weight: normal;
+    font-size: 28px;
+    margin: 0 0 8px;
+  }
+  .venue p { margin: 0 0 18px; color: var(--muted); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .btn {
+    display: inline-block;
+    padding: 11px 18px;
+    border: 1.5px solid var(--terracotta);
+    border-radius: 999px;
+    color: var(--terracotta);
+    text-decoration: none;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+  }
+  .btn.solid { background: var(--terracotta); color: var(--paper); }
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 24px 0 8px;
+  }
+  .ph {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    background: var(--peach);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    padding: 0;
+  }
+  .ph img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .section { margin-bottom: 40px; }
+  .section .lead { color: var(--muted); margin: 0 0 18px; }
+  .dishes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .dish {
+    border-top: 1px solid var(--rule);
+    padding-top: 12px;
+  }
+  .dish .ph { aspect-ratio: 16 / 10; margin-bottom: 10px; }
+  .dish strong { font-weight: normal; font-size: 19px; }
+  .craving {
+    margin-top: 18px;
+    font-style: italic;
+    color: var(--muted);
+  }
+  .drinks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    columns: 2;
+  }
+  .drinks li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+    break-inside: avoid;
+    font-size: 18px;
+  }
+  .rsvp {
+    text-align: center;
+    border-top: 1px solid var(--rule);
+    padding-top: 36px;
+    margin-top: 16px;
+  }
+  .rsvp p { margin: 0 0 18px; }
+  .foot {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 40px;
+  }
+  @media (max-width: 480px) {
+    .ticket { grid-template-columns: 1fr; }
+    .drinks { columns: 1; }
+  }
+  .ph img { cursor: zoom-in; }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .hero-photo { border-radius: 16px; }
+  .ph { border-radius: 12px; overflow: hidden; }
+  .ph img { border-radius: 12px; }
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <p class="label">JHS Batch 2016–2017 · Year-End Get-Together</p>
+  <svg class="arc" viewBox="0 0 160 80" aria-hidden="true">
+    <path d="M10 75 A70 70 0 0 1 150 75" fill="none" stroke="#f2a467" stroke-width="3"/>
+    <path d="M30 75 A50 50 0 0 1 130 75" fill="none" stroke="#c9644a" stroke-width="3"/>
+    <path d="M50 75 A30 30 0 0 1 110 75" fill="none" stroke="#e58a7b" stroke-width="3"/>
+    <img class="hero-photo" src="jhs.jpg" alt="JHS Batch 2016–2017">
+  </svg>
+
+  <h1>Tequila Sunrise &amp; Sunset</h1>
+  <p class="sub">A Poolside Chill</p>
+  <p class="intro">Let’s wrap up 2026 together with good food, cold drinks, videoke, swimming, and endless kwentuhan. Finalizing headcount na tayo!</p>
+
+  <div class="ticket">
+    <div>
+      <div class="k">Check-in</div>
+      <div class="v">Saturday, Dec 12, 2026<br>8:00 PM</div>
+    </div>
+    <div>
+      <div class="k">Check-out</div>
+      <div class="v">Sunday, Dec 13, 2026<br>5:00 PM</div>
+    </div>
+  </div>
+
+  <section class="venue">
+    <h2>Casa De Pacionista Private Resort</h2>
+    <p>(CASA 3) 56 Pacionista Compound, Brgy. Pajo, Meycauayan, Bulacan 3020</p>
+    <div class="btns">
+      <a class="btn" href="https://www.facebook.com/100064749019967/posts/1522732369895049/?rdid=joOQujwZGGHeODAW#" target="_blank" rel="noopener">See venue photos</a>
+      <a class="btn" href="https://www.facebook.com/reel/1484246939456421" target="_blank" rel="noopener">Watch how to get there</a>
+      <a class="btn" href="https://maps.app.goo.gl/SgtYAscR94mLf9iW9" target="_blank" rel="noopener">Open in Maps</a>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <h2>On the Menu</h2>
+    <div class="dishes">
+      <div class="dish"><div class="ph"><img src="beef_salpicao.jpg" alt="Beef Salpicao"></div><strong>Beef Salpicao</strong></div>
+      <div class="dish"><div class="ph"><img src="spag.jpg" alt="Sweet Spaghetti"></div><strong>Sweet Spaghetti</strong></div>
+      <div class="dish"><div class="ph"><img src="ffillet.jpg" alt="Fish Fillet"></div><strong>Fish Fillet</strong></div>
+      <div class="dish"><div class="ph"><img src="sisig.jpg" alt="Kuya's Sisig"></div><strong>Kuya's Sisig</strong></div>
+    </div>
+    
+    <p class="craving">Craving something else? Tell us in the RSVP form.</p>
+        <div class="menu-groups">
+      <div>
+        <p class="menu-group-label">Mains</p>
+        <div class="menu-buttons">
+          <a class="btn" href="https://drive.google.com/file/d/1XniEO3s1Xt5K1fAH4WTZNX7GeCqECqEA/view?usp=drive_link" target="_blank" rel="noopener">Chicken</a>
+          <a class="btn" href="https://drive.google.com/file/d/1248sQ7jshpdEQPYuozGYLpMwaHnIKRh_/view?usp=drive_link" target="_blank" rel="noopener">Beef</a>
+          <a class="btn" href="https://drive.google.com/file/d/1z5Rou2VtUa_rBlDo_bYjZvcz_lNVavYs/view?usp=drive_link" target="_blank" rel="noopener">Pork</a>
+          <a class="btn" href="https://drive.google.com/file/d/16nYSajqxCD01AZu1TSbttknT2NqVLCxC/view?usp=drive_link" target="_blank" rel="noopener">Seafood</a>
+          <a class="btn" href="https://drive.google.com/file/d/1dARecw88LO89rddjX1lCSL0ft2VXQarY/view?usp=drive_link" target="_blank" rel="noopener">Vegetables</a>
+          <a class="btn" href="https://drive.google.com/file/d/1E6wr4utjoUbDvE3N4vI4Ikr6AGWmzgAk/view?usp=drive_link" target="_blank" rel="noopener">Pasta</a>
+        </div>
+      </div>
+      <div>
+        <p class="menu-group-label">Add-ons</p>
+        <div class="menu-buttons">
+          <a class="btn" href="https://drive.google.com/file/d/191O43rntaKJuMFJxmzXaGfZiD8a8BiKd/view?usp=drive_link" target="_blank" rel="noopener">Add-ons A</a>
+          <a class="btn" href="https://drive.google.com/file/d/1y68a5Ybr_oOoi30wfpMRJQGt9M7phpxG/view?usp=drive_link" target="_blank" rel="noopener">Add-ons B</a>
+          <a class="btn" href="https://drive.google.com/file/d/12vJLCPCkHAl9D0kYKvE4Lj_Vs7MS-H4u/view?usp=drive_link" target="_blank" rel="noopener">Drinking Snacks</a>
+        </div>
+      </div>
+      <div>
+        <p class="menu-group-label">Trays</p>
+        <div class="menu-buttons">
+          <a class="btn" href="https://drive.google.com/file/d/140GhfkW9iyKSqbn-aoXbqZFZSCi8lwxI/view?usp=drive_link" target="_blank" rel="noopener">Tray A</a>
+          <a class="btn" href="https://drive.google.com/file/d/1UTi9JCCctMI1ExkP4IuEjbs73qoI40it/view?usp=drive_link" target="_blank" rel="noopener">Tray B</a>
+          <a class="btn" href="https://drive.google.com/file/d/1ifDEjXJV6nLAiXnzS6iB9gBiiU-s_0u5/view?usp=drive_link" target="_blank" rel="noopener">Party Tray A</a>
+          <a class="btn" href="https://drive.google.com/file/d/1RxltfSehIniQTtUeM8iHTha2pdkyYjd3/view?usp=drive_link" target="_blank" rel="noopener">Party Tray B</a>
+          <a class="btn" href="https://drive.google.com/file/d/1jlf5Q6rVytqH15iPdFuGJJG0mwRJu1J2/view?usp=drive_link" target="_blank" rel="noopener">Party Tray C</a>
+          <a class="btn" href="https://drive.google.com/file/d/1ihpAmdqURXWYl1U7q9KDxD_QurdVhZiY/view?usp=drive_link" target="_blank" rel="noopener">Party Tray D</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section class="rsvp" id="rsvp">
+    <h2>Confirm your headcount</h2>
+    <p>Need na natin i-finalize ang exact headcount para sa resort package at ambagan! Confirm below or via our official form</p>
+    <a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLSfWdD_l9uKAEGUAwYw_jfLjSKimDpRLXbs-wn3JYDiwSO7qdg/viewform" target="_blank" rel="noopener">RSVP Form</a>
+  </section>
+
+  <p class="foot">Whether you have food allergies, budget questions, carpool inquiries, or anything you’d like to coordinate privately, wag mahiya mag-message!</p>
+
+</main>
+
+<div class="lightbox" id="lightbox">
+  <img id="lightbox-img" alt="">
+</div>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+
+  document.querySelectorAll('.dish img').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+    });
+  });
+
+  lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') lightbox.classList.remove('open');
+  });
+</script>
+</body>
+</html>
